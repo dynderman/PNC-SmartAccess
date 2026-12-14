@@ -1,15 +1,15 @@
 :root{
-    --bg:#f1f4f9;
+    --bg:#f3f2f0;
     --card:#fff;
-    --tx:#14213d;
-    --mu:#64748b;
-    --navy:#0b2a5b;
-    --pri:#1d4ed8;
-    --bd:#e2e8f0;
+    --tx:#3e302f;
+    --mu:#766a68;
+    --navy:#3e302f;
+    --pri:#cf2a8e;
+    --bd:#e4e0dc;
     --ok:#16a34a;
     --warn:#eab308;
     --err:#dc2626;
-    --soft:#eef2fb;
+    --soft:#ece9e4;--lime:#bed813;--olive:#8e9e00;
     box-sizing:border-box;
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
@@ -17,26 +17,26 @@
 }
 @media(prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
-        --bg:#0b1220;
-        --card:#131d33;
-        --tx:#e6edf7;
-        --mu:#94a3b8;
-        --navy:#0a1630;
-        --pri:#60a5fa;
-        --bd:#243350;
-        --soft:#192741;
+        --bg:#1c1514;
+        --card:#2a201f;
+        --tx:#f1ece8;
+        --mu:#b5a8a3;
+        --navy:#140e0d;
+        --pri:#de2f98;
+        --bd:#45393a;
+        --soft:#382c2b;
         color-scheme:dark;
     }
     }
     :root[data-theme="dark"]{
-        --bg:#0b1220;
-        --card:#131d33;
-        --tx:#e6edf7;
-        --mu:#94a3b8;
-        --navy:#0a1630;
-        --pri:#60a5fa;
-        --bd:#243350;
-        --soft:#192741;
+        --bg:#1c1514;
+        --card:#2a201f;
+        --tx:#f1ece8;
+        --mu:#b5a8a3;
+        --navy:#140e0d;
+        --pri:#de2f98;
+        --bd:#45393a;
+        --soft:#382c2b;
         color-scheme:dark;
     }
     html{
@@ -558,3 +558,5 @@ th{
 .grid+.grid{margin-top:6px;}
 .logo{width:auto;display:block;border-radius:6px;}
 .brand .logo{background:#fff;padding:4px;border-radius:8px;}
+aside nav a.on{background:var(--lime);color:#3e302f;font-weight:700}
+.hero .btn{background:var(--lime)!important;color:#3e302f!important}
