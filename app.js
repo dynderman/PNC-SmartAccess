@@ -1,3 +1,4 @@
+const PER_ROW=6; // jumlah slot motor per baris
 const K='pnc_smartaccess_v1',$=s=>document.querySelector(s),now=()=>new Date().toISOString(),h=n=>new Date(Date.now()-n*36e5).toISOString();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ft=t=>t?new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
@@ -11,7 +12,7 @@ function seed(){
  P('u3','Dimas Pratama','L200230102','dimas@mhs.ac.id','motor','AD 4521 EF','pending'),P('u4','Rina Maharani','L200210078','rina@mhs.ac.id','mobil','B 2210 XYZ','disabled'),
  P('u5','Andi Nugroho','L200220130','andi@mhs.ac.id','motor','AD 7788 GH','approved'),P('u6','Maya Putri','L200220152','maya@mhs.ac.id','mobil','AD 3321 IJ','approved'),
  P('u7','Eko Saputra','L200210099','eko@mhs.ac.id','motor','AD 5566 KL','approved'),P('u8','Lia Anggraini','L200230044','lia@mhs.ac.id','mobil','AD 9090 MN','approved')]};
- for(let i=0;i<12;i++)addSlot(s,'motor');for(let i=0;i<8;i++)addSlot(s,'mobil');
+ for(let i=0;i<20;i++)addSlot(s,'motor');for(let i=0;i<5;i++)addSlot(s,'mobil');
  const set=(c,st,u,inn,state)=>{const x=s.slots.find(z=>z.c==c);x.s=st;x.u=u;s.ses.push({id:Math.random(),u,slot:c,in:inn,out:null,st:state})};
  set('M-03','occ','u5',h(3),'occ');set('M-07','occ','u7',h(1.5),'occ');set('C-02','occ','u6',h(2),'occ');set('C-05','alloc','u8',h(.1),'alloc');
  s.ses.push({id:1,u:'u1',slot:'M-01',in:h(30),out:h(26),st:'done'},{id:2,u:'u2',slot:'C-01',in:h(28),out:h(22),st:'done'});
@@ -78,10 +79,11 @@ addEventListener('storage',e=>{if(e.key==K){S=load();if(['login','register'].inc
 
 /* ---------- komponen ---------- */
 function map(meCode){
- const m=S.slots.filter(x=>x.t=='motor'),c=S.slots.filter(x=>x.t=='mobil'),n=Math.max(m.length,c.length,1);
+ const m=S.slots.filter(x=>x.t=='motor'),c=S.slots.filter(x=>x.t=='mobil'),n=Math.max(Math.min(m.length,PER_ROW),c.length,1),mr=[];
+ for(let i=0;i<m.length;i+=PER_ROW)mr.push(m.slice(i,i+PER_ROW));
  const sl=x=>`<div class="sl ${x.s}${x.c==meCode?' me':''}" title="${x.c} — ${SL[x.s]}${x.u?' ('+esc(uname(x.u))+')':''}">${x.c}${x.c==meCode?'<i>★ Anda</i>':''}</div>`;
- let rt='';if(meCode){const s=slot(meCode),i=S.slots.filter(x=>x.t==s.t).indexOf(s),x=(i+.5)/n*100;rt=`<div class="rt" style="left:0;width:${x}%"></div><div class="pin" style="left:${x}%">${s.t=='motor'?'▲':'▼'}</div>`}
- return `<div class="mapw"><div class="map" style="--n:${n}"><div class="area">🏍️ AREA SEPEDA MOTOR (${m.length} slot)</div><div class="grid">${m.map(sl).join('')}</div>
+ let rt='';if(meCode){const s=slot(meCode),i=S.slots.filter(x=>x.t==s.t).indexOf(s),x=((s.t=='motor'?i%PER_ROW:i)+.5)/n*100;rt=`<div class="rt" style="left:0;width:${x}%"></div><div class="pin" style="left:${x}%">${s.t=='motor'?'▲':'▼'}</div>`}
+ return `<div class="mapw"><div class="map" style="--n:${n}"><div class="area">🏍️ AREA SEPEDA MOTOR (${m.length} slot)</div>${mr.map(r=>`<div class="grid">${r.map(sl).join('')}</div>`).join('')}
  <div class="road"><span class="gate" style="left:6px">MASUK ▶</span>${rt}<span class="gate" style="right:6px">KELUAR ▶</span></div>
  <div class="grid">${c.map(sl).join('')}</div><div class="area">🚗 AREA MOBIL (${c.length} slot)</div></div></div>
  <div class="lg"><span><b style="background:#16a34a"></b>Kosong</span><span><b style="background:#ca8a04"></b>Teralokasi</span><span><b style="background:#dc2626"></b>Terisi</span>${meCode?'<span>★ Slot Anda</span>':''}</div>`}
@@ -117,7 +119,7 @@ function uq(){const u=me(),q=qs(u),s=mySes(),idx=!s?0:s.st=='alloc'?1:2,ap=u.sta
  <div class="row"><button class="btn" data-a="scan" ${s?'disabled':''}>📷 Simulasikan Scan QR</button><button class="btn ghost" data-a="scanbad" ${s?'disabled':''}>Scan QR Tidak Valid</button></div>
  <div class="row"><button class="btn ok" data-a="park" ${s&&s.st=='alloc'?'':'disabled'}>Konfirmasi Kendaraan Terparkir</button><button class="btn err" data-a="exit" ${s&&s.st=='occ'?'':'disabled'}>Konfirmasi Kendaraan Keluar</button></div></div></div>`}
 function um(){const s=mySes(),u=me();let dir='';
- if(s){const l=S.slots.filter(x=>x.t==u.type),k=l.indexOf(slot(s.slot));dir=`<div class="note ok">🧭 Masuk lewat pintu masuk → lurus melewati ${k} slot → belok ${u.type=='motor'?'ke atas (Area Motor)':'ke bawah (Area Mobil)'} → <b>${s.slot}</b></div>`}
+ if(s){const l=S.slots.filter(x=>x.t==u.type),k=l.indexOf(slot(s.slot));dir=`<div class="note ok">🧭 Masuk lewat pintu masuk → lurus melewati ${u.type=='motor'?k%PER_ROW:k} slot → belok ${u.type=='motor'?`ke atas (Area Motor, baris ${Math.floor(k/PER_ROW)+1})`:'ke bawah (Area Mobil)'} → <b>${s.slot}</b></div>`}
  else dir=`<div class="note warn">Belum ada slot dialokasikan. Lakukan scan QR terlebih dahulu. <button class="btn sm" data-a="nav" data-v="uq">Ke QR Code</button></div>`;
  return `<h1>Denah Parkir</h1>${dir}<div class="card">${map(s&&s.slot)}</div>`}
 
