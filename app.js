@@ -32,6 +32,7 @@ const qs=u=>u.status=='approved'?u.qr.st:u.status=='pending'?'locked':'disabled'
 const nav=()=>me().role=='admin'?[['ad','📊','Ringkasan'],['au','👥','Pengguna'],['as','🅿️','Slot'],['am','📡','Monitoring']]:[['ud','🏠','Dashboard'],['uq','▣','QR Code'],['um','🗺️','Denah']];
 const badge=(k,l)=>`<span class="bd ${k}">${l}</span>`,kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
 const vh=t=>t=='motor'?'🏍️ Sepeda Motor':t=='mobil'?'🚗 Mobil':'-';
+const LOGO=h=>`<img src="logo.png" alt="Logo PNC SmartAccess" class="logo" style="height:${h}px">`;
 
 /* ---------- aksi sistem ---------- */
 function scan(u,valid){
@@ -89,12 +90,12 @@ function map(meCode){
  <div class="lg"><span><b style="background:#16a34a"></b>Kosong</span><span><b style="background:#ca8a04"></b>Teralokasi</span><span><b style="background:#dc2626"></b>Terisi</span>${meCode?'<span>★ Slot Anda</span>':''}</div>`}
 function sesTbl(l){return `<div class="tw"><table><tr><th>Pengguna</th><th>Kendaraan</th><th>Slot</th><th>Masuk</th><th>Keluar</th><th>Status</th></tr>${l.map(x=>{const u=S.users.find(z=>z.id==x.u)||{};return `<tr><td>${esc(u.name||'-')}</td><td>${esc(u.plate||'-')}</td><td><b>${x.slot}</b></td><td>${ft(x.in)}</td><td>${ft(x.out)}</td><td>${badge(x.st,x.st=='done'?'Selesai':SL[x.st])}</td></tr>`}).join('')||'<tr><td colspan="6">Belum ada data</td></tr>'}</table></div>`}
 function shell(body){const u=me(),it=nav().map(n=>`<a data-a="nav" data-v="${n[0]}" class="${ui.v==n[0]?'on':''}"><span>${n[1]}</span><b>${n[2]}</b></a>`).join('');
- return `<div class="shell"><aside><div class="brand"><span style="font-size:26px">🅿️</span><div>PNC<small>SmartAccess</small></div></div><nav>${it}</nav><div class="who"><b>${esc(u.name)}</b><small>${u.role=='admin'?'Administrator':'Mahasiswa'}</small><button class="btn ghost sm" data-a="reset">Reset Data Demo</button><button class="btn ghost sm" data-a="logout">Keluar</button></div></aside>
- <main><div class="top"><span>🅿️ PNC SmartAccess</span><button class="btn ghost sm" data-a="logout">Keluar</button></div>${body}</main><nav class="bot">${it}</nav></div>`}
+ return `<div class="shell"><aside><div class="brand">${LOGO(36)}<div>PNC<small>SmartAccess</small></div></div><nav>${it}</nav><div class="who"><b>${esc(u.name)}</b><small>${u.role=='admin'?'Administrator':'Mahasiswa'}</small><button class="btn ghost sm" data-a="reset">Reset Data Demo</button><button class="btn ghost sm" data-a="logout">Keluar</button></div></aside>
+ <main><div class="top"><span style="display:flex;align-items:center;gap:8px">${LOGO(26)} PNC SmartAccess</span><button class="btn ghost sm" data-a="logout">Keluar</button></div>${body}</main><nav class="bot">${it}</nav></div>`}
 
 /* ---------- halaman publik ---------- */
 const stat=(v,l)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
-function landing(){return `<div class="pub"><div class="pnav"><b style="font-size:19px">🅿️ PNC <span style="color:var(--pri)">SmartAccess</span></b><div class="row" style="margin:0"><button class="btn ghost" data-a="go" data-v="login">Login</button><button class="btn" data-a="go" data-v="register">Registrasi</button></div></div>
+function landing(){return `<div class="pub"><div class="pnav"><b style="font-size:19px;display:flex;align-items:center;gap:8px">${LOGO(32)} PNC <span style="color:var(--pri)">SmartAccess</span></b><div class="row" style="margin:0"><button class="btn ghost" data-a="go" data-v="login">Login</button><button class="btn" data-a="go" data-v="register">Registrasi</button></div></div>
  <div class="hero"><h1>Parkir kampus lebih mudah dengan QR Code</h1><p>Sistem pengelolaan parkir berbasis QR Code yang membagi slot secara otomatis dan menampilkan ketersediaan tempat parkir secara langsung. Prototipe demo konsep.</p><div class="row"><button class="btn" style="background:#fff;color:var(--navy)" data-a="go" data-v="login">Coba Demo</button></div></div>
  <div class="g3" style="margin-bottom:16px">${stat(cnt(),'Total Kapasitas Parkir')}${stat(cnt(0,'free'),'Slot Tersedia')}${stat(cnt(0,'alloc')+cnt(0,'occ'),'Slot Terisi / Teralokasi')}</div>
  <div class="g3"><div class="card"><h3>▣ Akses QR Code</h3><small>Setiap akun memiliki QR unik berisi token acak tanpa data pribadi.</small></div><div class="card"><h3>⚙️ Alokasi Slot Otomatis</h3><small>Slot dipilih otomatis sesuai jenis kendaraan: motor (M-xx) atau mobil (C-xx).</small></div><div class="card"><h3>🗺️ Denah Interaktif</h3><small>Pantau status slot dan petunjuk arah dari pintu masuk ke slot Anda.</small></div></div></div>`}
