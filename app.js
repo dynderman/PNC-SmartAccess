@@ -147,6 +147,6 @@ function render(){
  if(!cur&&!['landing','login','register'].includes(ui.v))ui.v='landing';
  if(cur&&!nav().some(n=>n[0]==ui.v))ui.v=nav()[0][0];
  const body=V[ui.v]();$('#app').innerHTML=cur?shell(body):body;
- const q=$('#qr');if(q&&me().status!='pending'&&window.QRCode){new QRCode(q,{text:me().qr.token,width:176,height:176,colorDark:'#0b2a5b',colorLight:'#ffffff'})}
+ const q=$('#qr');if(q&&me().status!='pending'&&window.QRCode){new QRCode(q,{text:me().qr.token,width:176,height:176,colorDark:'#3e302f',colorLight:'#ffffff'})}
  else if(q&&me().status!='pending')q.innerHTML='<p class="mono" style="padding-top:70px">'+me().qr.token+'</p>'}
 render();
