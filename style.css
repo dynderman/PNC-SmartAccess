@@ -556,3 +556,5 @@ th{
     }
 }
 .grid+.grid{margin-top:6px;}
+.logo{width:auto;display:block;border-radius:6px;}
+.brand .logo{background:#fff;padding:4px;border-radius:8px;}
