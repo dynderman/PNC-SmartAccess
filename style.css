@@ -555,3 +555,4 @@ th{
         font-size:26px;
     }
 }
+.grid+.grid{margin-top:6px;}
