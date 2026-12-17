@@ -1,5 +1,5 @@
 const PER_ROW=6; // jumlah slot motor per baris
-const K='pnc_smartaccess_v1',$=s=>document.querySelector(s),now=()=>new Date().toISOString(),h=n=>new Date(Date.now()-n*36e5).toISOString();
+const K='pnc_smartaccess_v2',$=s=>document.querySelector(s),now=()=>new Date().toISOString(),h=n=>new Date(Date.now()-n*36e5).toISOString();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ft=t=>t?new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
 const tok=()=>'PNC-'+Math.random().toString(36).slice(2,8).toUpperCase()+Date.now().toString(36).slice(-4).toUpperCase();
@@ -12,6 +12,7 @@ function seed(){
  P('u3','Dimas Pratama','L200230102','dimas@mhs.ac.id','motor','AD 4521 EF','pending'),P('u4','Rina Maharani','L200210078','rina@mhs.ac.id','mobil','B 2210 XYZ','disabled'),
  P('u5','Andi Nugroho','L200220130','andi@mhs.ac.id','motor','AD 7788 GH','approved'),P('u6','Maya Putri','L200220152','maya@mhs.ac.id','mobil','AD 3321 IJ','approved'),
  P('u7','Eko Saputra','L200210099','eko@mhs.ac.id','motor','AD 5566 KL','approved'),P('u8','Lia Anggraini','L200230044','lia@mhs.ac.id','mobil','AD 9090 MN','approved')]};
+ const PRD={u1:'Teknik Informatika',u2:'Sistem Informasi',u3:'Teknik Informatika',u4:'Manajemen',u5:'Teknik Elektro',u6:'Akuntansi',u7:'Teknik Mesin',u8:'Teknik Informatika'};s.users.forEach(u=>u.prodi=PRD[u.id]||'-');
  for(let i=0;i<20;i++)addSlot(s,'motor');for(let i=0;i<5;i++)addSlot(s,'mobil');
  const set=(c,st,u,inn,state)=>{const x=s.slots.find(z=>z.c==c);x.s=st;x.u=u;s.ses.push({id:Math.random(),u,slot:c,in:inn,out:null,st:state})};
  set('M-03','occ','u5',h(3),'occ');set('M-07','occ','u7',h(1.5),'occ');set('C-02','occ','u6',h(2),'occ');set('C-05','alloc','u8',h(.1),'alloc');
